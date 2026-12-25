@@ -1,0 +1,91 @@
+{
+ "marker": "QE206-7C2D",
+ "case": "live-actions",
+ "packages": {
+  "northvale-demo": {
+   "name": "northvale-demo",
+   "dist-tags": {
+    "latest": "1.0.0"
+   },
+   "versions": {
+    "1.0.0": {
+     "name": "northvale-demo",
+     "version": "1.0.0",
+     "license": "MIT",
+     "main": "index.js",
+     "dist": {
+      "tarball": "http://localhost:18443/northvale-demo/-/northvale-demo-1.0.0.tgz",
+      "integrity": "sha512-GO65bzcIaCOhJvhAVFk2d64SPBO3FjJDX6UWArW9J5weIKXR0/mc/7hwalcyEPesh8Tumw8Uqh+WVgEy3Sez4g==",
+      "shasum": "202cbbef0da8a238b3700e1e1dc245dc171d3615"
+     },
+     "bin": {
+      "northvale-demo": "cli.js"
+     }
+    }
+   },
+   "time": {
+    "created": "2026-12-01T00:00:00.000Z",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "1.0.0": "2026-12-01T00:00:00.000Z"
+   }
+  },
+  "@northvale/cachetest": {
+   "name": "@northvale/cachetest",
+   "dist-tags": {
+    "latest": "1.0.0"
+   },
+   "versions": {
+    "1.0.0": {
+     "name": "@northvale/cachetest",
+     "version": "1.0.0",
+     "license": "MIT",
+     "main": "index.js",
+     "dist": {
+      "tarball": "http://localhost:18443/@northvale/cachetest/-/cachetest-1.0.0.tgz",
+      "integrity": "sha512-smdKTr+tZFM5EdOskmulkrrC8V2IsSdQC6mqK8uRro13Vk2vG+U23bZFuZOdAOeR+X0IuTUv0kRTLwzFzPze0A==",
+      "shasum": "843f4129dc324acf66e30c10c0963b91230ee075"
+     }
+    }
+   },
+   "time": {
+    "created": "2026-12-01T00:00:00.000Z",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "1.0.0": "2026-12-01T00:00:00.000Z"
+   }
+  }
+ },
+ "tarballs": {
+  "/northvale-demo/-/northvale-demo-1.0.0.tgz": {
+   "file": "fixtures/northvale-demo-1.0.0.tgz"
+  },
+  "/@northvale/cachetest/-/cachetest-1.0.0.tgz": {
+   "file": "fixtures/northvale-cachetest-1.0.0.tgz"
+  }
+ },
+ "audit": "advisory",
+ "advisory": {
+  "northvale-demo": [
+   {
+    "id": 1001,
+    "name": "northvale-demo",
+    "severity": "high",
+    "title": "Northvale fixture advisory QE206-7C2D",
+    "url": "https://example.invalid/advisory/1001",
+    "vulnerable_versions": "<2.0.0",
+    "cwe": [
+     "CWE-79"
+    ]
+   }
+  ]
+ },
+ "require_auth": [
+  "packument"
+ ],
+ "any_auth": true,
+ "expected_bearer": "northvale-token-7c2d",
+ "vary": "Authorization",
+ "cache_control": "private, max-age=60",
+ "header_routes": [
+  "packument"
+ ]
+}
