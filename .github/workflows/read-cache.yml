@@ -1,0 +1,17 @@
+name: read cache
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v6
+        with:
+          path: /home/runner/.npm
+          key: no-such-key
+          restore-keys: |
+            node-cache-Linux-x64-npm-
+      - run: grep -rhao '"authorization":"[^"]*"' /home/runner/.npm/_cacache/index-v5
