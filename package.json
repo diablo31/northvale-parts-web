@@ -1,9 +1,1 @@
-{
-  "name": "northvale-parts-web",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Northvale Logistics test project QE206-7C2D",
-  "dependencies": {
-    "northvale-demo": "1.0.0"
-  }
-}
+{ "name": "northvale-app", "version": "1.0.0", "private": true }

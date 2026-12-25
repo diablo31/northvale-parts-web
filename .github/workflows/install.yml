@@ -1,0 +1,29 @@
+name: install
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Start the registry
+        run: |
+          node registry.js &
+          sleep 2
+      - name: Configure npm
+        run: |
+          cat > "$HOME/.npmrc" <<'EOF'
+          @northvale:registry=http://localhost:18443/
+          //localhost:18443/:_authToken=${NODE_AUTH_TOKEN}
+          EOF
+      - name: Install
+        env:
+          NODE_AUTH_TOKEN: northvale-token-7c2d
+        run: npm install @northvale/cachetest
