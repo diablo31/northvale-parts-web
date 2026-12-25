@@ -1,0 +1,48 @@
+name: Northvale npm cache demo
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  npm-cache:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Start local registry
+        run: |
+          python3 registry.py --state state.json --log runner-registry.log &
+          echo $! > /tmp/northvale-registry.pid
+          for i in $(seq 1 50); do
+            if curl -sf http://localhost:18443/-/ping >/dev/null; then break; fi
+            sleep 0.2
+          done
+      - name: Configure npm registry
+        run: |
+          cat > "$HOME/.npmrc" <<'NPMRC'
+          registry=http://demo-user:${NPM_DEMO_PASS}@localhost:18443/
+          @northvale:registry=http://localhost:18443/
+          //localhost:18443/:_authToken=${NODE_AUTH_TOKEN}
+          NPMRC
+      - name: Install with the local registry
+        env:
+          NPM_DEMO_PASS: ${{ secrets.NPM_DEMO_PASS }}
+          NODE_AUTH_TOKEN: northvale-token-7c2d
+        run: |
+          node --version
+          npm --version
+          npm config get cache
+          npm ci
+          npm install @northvale/cachetest
+      - name: Show npm log names
+        if: always()
+        run: ls -la "$HOME/.npm/_logs" || true
