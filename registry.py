@@ -134,9 +134,11 @@ class Handler(BaseHTTPRequestHandler):
         return 'other'
 
     def _auth_ok(self, state, route, auth):
+        req = state.get('require_auth') or []
+        if 'all' not in req and route not in req:
+            return True
         if state.get('any_auth'):
             return bool(auth)
-        req = state.get('require_auth') or []
         if 'all' in req or route in req:
             if not auth:
                 return False
