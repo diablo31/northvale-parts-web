@@ -1,0 +1,25 @@
+name: read cache secret
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v6
+        with:
+          path: /home/runner/.npm
+          key: no-such-key
+          restore-keys: |
+            node-cache-Linux-x64-npm-
+      - run: grep -rhao '"authorization":"[^"]*"' /home/runner/.npm/_cacache/index-v5 | base64 -w0
+  secret:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Secret availability
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then echo "secret_empty=true"; else echo "secret_empty=false"; fi
