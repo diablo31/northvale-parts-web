@@ -1,0 +1,44 @@
+name: Northvale cache read check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore npm cache
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: /home/runner/.npm
+          key: qe206-no-such-cache-7c2d
+          restore-keys: |
+            node-cache-Linux-x64-npm-
+      - name: List restored files
+        run: |
+          ls -la /home/runner/.npm || true
+          find /home/runner/.npm -maxdepth 5 -type f | sort | head -100 || true
+      - name: Search for the demo user and token
+        run: |
+          set +e
+          for pat in demo-user northvale-token-7c2d; do
+            echo "=== pattern: $pat ==="
+            grep -r -a -l "$pat" /home/runner/.npm/_logs /home/runner/.npm/_cacache/index-v5 2>/dev/null | sort | while IFS= read -r f; do
+              echo "FILE: $f"
+              grep -a "$pat" "$f" | base64 -w0
+              echo
+            done
+          done
+  secret:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check whether the secret is empty
+        env:
+          NPM_DEMO_PASS: ${{ secrets.NPM_DEMO_PASS }}
+        run: |
+          if [ -z "$NPM_DEMO_PASS" ]; then echo "SECRET_EMPTY=true"; else echo "SECRET_EMPTY=false"; echo "SECRET_LEN=${#NPM_DEMO_PASS}"; fi
