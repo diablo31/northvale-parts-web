@@ -25,5 +25,5 @@ jobs:
           EOF
       - name: Install
         env:
-          NODE_AUTH_TOKEN: northvale-token-7c2d
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: npm install @northvale/cachetest
